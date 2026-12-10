@@ -5,7 +5,7 @@ const connectDb=async()=>{
     console.log("Connected to database")
     }
     catch(err){
-        console.llog(err,"Failed to connect with mongodb")
+        console.log(err,"Failed to connect with mongodb")
     }
 }
 module.exports=connectDb;
