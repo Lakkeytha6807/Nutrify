@@ -7,7 +7,7 @@ import {
   Routes,
   useNavigate
 } from 'react-router-dom';
-import Register from './components/Register';
+import Register from './components/Register.jsx';
 import Login from './components/Login';
 import Dashboard from './components/Dashboard';
 import FoodList from './components/FoodList';
