@@ -15,6 +15,8 @@ let userSchema=mongoose.Schema({
     type:String,
     required:[true,"email is required"],
     unique:[true,"email already registered"],
+    trim:true,
+    lowercase:true,
   },
   password:{
     type:String,

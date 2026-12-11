@@ -22,7 +22,21 @@ const rateLimit=limiter.rateLimit({
     limit:5,
     message:"plaese try after 5 minutes"
 })
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  process.env.FRONTEND_URL
+].filter(Boolean);
 
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
+  credentials: true
+}));
 app.use("/login",rateLimit)
 app.use("/register",rateLimit)
 

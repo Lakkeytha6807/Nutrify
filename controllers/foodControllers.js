@@ -3,41 +3,43 @@ const foodModel = require('../models/foodSchema');
 const Foods = async(req,res)=>{
     try{
         let data=await foodModel.find();
-        res.send(data);
+        return res.status(200).send(data);
     }
     catch(err){
         console.log(err);
+        return res.status(500).send({"message":"server failed to load"});
     }
 }
 const Search = async(req,res)=>{
-   let userFood = req.params.name;
+   const userFood = req.params.name || "";
    try{
-    let data=await foodModel.find({name:{$regex:userFood,$options:'i'}})
-    res.status(200).send(data)
-    if(!data){
-        res.status(200).send({"message":"Food item not found"})
+    const escaped = userFood.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const data=await foodModel.find({name:{$regex:escaped,$options:'i'}});
+    if(data.length === 0){
+        return res.status(200).send({"message":"Food item not found"});
     }
-    else{
-        res.status(200).send(data)
-    }
+    return res.status(200).send(data);
    }
    catch(err){
-    res.status(500).send({"message":"server failed to load"})
+    console.log(err);
+    return res.status(500).send({"message":"server failed to load"});
    }
 }
 
 
 const AddNewFood = async(req,res)=>{
- let userData=req.body;
+ const userData=req.body;
  try{
-    let data=await foodModel.create(userData);
-    res.status(201).send({"message":"Dish added successfully"})
- }   
+    await foodModel.create(userData);
+    return res.status(201).send({"message":"Dish added successfully"});
+ }
  catch(err){
-    res.status(500).send({ "message":"server failed to load" });
     console.log(err);
- } 
-
+    if(err.name === "ValidationError"){
+        return res.status(400).send({"message": err.message});
+    }
+    return res.status(500).send({ "message":"server failed to load" });
+ }
 }
 
 module.exports={Foods,Search,AddNewFood};

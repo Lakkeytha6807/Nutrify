@@ -12,7 +12,7 @@ let trackSchema=mongoose.Schema({
  },
  date:{
     type:String,
-    default:new Date().toLocaleDateString()
+    default:()=>new Date().toLocaleDateString()
  },
  quantity:{
     type:Number,

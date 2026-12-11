@@ -79,7 +79,7 @@ function Register() {
         role: 'user'
       };
 
-      const response = await api.post('/api/users/register', formData);
+      const response = await api.post('/api/users/register', payload);
       setSuccess(response.data?.message || 'Account registered successfully! Redirecting to login...');
 
       setTimeout(() => {

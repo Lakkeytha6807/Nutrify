@@ -1,11 +1,11 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://nutrify-ldhh.onrender.com';
 const TOKEN_KEY = 'nutrify_token';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 12000,
+  timeout: 45000,
   headers: {
     'Content-Type': 'application/json'
   }
@@ -129,7 +129,7 @@ export function extractErrorMessage(err, fallback = 'Something went wrong. Pleas
     return 'Request timed out. Please check if the backend server is running.';
   }
   if (!err.response) {
-    return 'Unable to connect to the server. Make sure the backend is running on port 3000.';
+    return 'Unable to connect to the server. Please check your internet connection or try again in a moment.';
   }
   const data = err.response.data;
   if (typeof data === 'string' && data.trim()) {

@@ -7,6 +7,13 @@ const userModel = require('../models/userSchema');
 const Register = async (req, res) => {
     try {
         const { name, age, email, password, height, weight } = req.body;
+        const normalizedEmail = String(email || '').trim().toLowerCase();
+
+        if (!normalizedEmail) {
+            return res.status(400).send({
+                message: "Email is required"
+            });
+        }
 
         if (!password || password.length < 8) {
             return res.status(400).send({
@@ -19,7 +26,7 @@ const Register = async (req, res) => {
         await userModel.create({
             name,
             age,
-            email,
+            email: normalizedEmail,
             password: hashedPassword,
             height,
             weight,
@@ -50,14 +57,18 @@ const Register = async (req, res) => {
 const Login = async (req, res) => {
     try {
         const { email, password } = req.body;
+        const trimmedEmail = String(email || '').trim();
 
-        if (!email || !password) {
+        if (!trimmedEmail || !password) {
             return res.status(400).send({
                 message: "Email and password are required"
             });
         }
 
-        const data = await userModel.findOne({ email });
+        const escapedEmail = trimmedEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const data = await userModel.findOne({
+            email: { $regex: new RegExp(`^${escapedEmail}$`, 'i') }
+        });
 
         if (!data) {
             return res.status(404).send({
@@ -108,7 +119,7 @@ const Login = async (req, res) => {
 // GET ALL USERS CONTROLLER
 const users = async (req, res) => {
     try {
-        const data = await userModel.find();
+        const data = await userModel.find().select('-password');
 
         return res.status(200).send(data);
 

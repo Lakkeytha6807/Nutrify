@@ -1,34 +1,30 @@
 const jwt=require('jsonwebtoken');
 
 const Middleware = (req,res,next)=>{
-    let auth=req.headers.authorization;
-   if(!auth)
-   {
-    res.status(401).send({"message":"unauthorized user"})
-   }
-   else{
-    let token = auth.split(" ")[1];
+    const auth=req.headers.authorization;
+    if(!auth || !auth.startsWith("Bearer "))
+    {
+        return res.status(401).send({"message":"unauthorized user"});
+    }
+    const token = auth.split(" ")[1];
+    if(!token){
+        return res.status(401).send({"message":"unauthorized user"});
+    }
     jwt.verify(token,process.env.secret_Key,(err,success)=>{
         if(success){
             req.user=success;
-            console.log(success)
-            next()
+            return next();
         }
-        else{
-            res.status(401).send({"message":"invalid token"})
-        }
-    })
-   }
-}
+        return res.status(401).send({"message":"invalid token"});
+    });
+};
 
 
 const adminMiddleware = (req,res,next)=>{
-    if(req.user.role!="admin"){
-        res.status(401).send({"message":"Only admins are allowed"})
+    if(!req.user || req.user.role !== "admin"){
+        return res.status(403).send({"message":"Only admins are allowed"});
     }
-    else{
-        next()
-    }
-}
+    return next();
+};
 
 module.exports={Middleware,adminMiddleware};

@@ -43,10 +43,6 @@ let foodSchema=mongoose.Schema({
         type:Number,
         required:[true,"fiber is required"]  
     },
-    fiber:{
-        type:Number,
-        required:[true,"fiber is required"]  
-    },
     sugar:{
         type:Number,
         required:[true,"sugar is required"]
@@ -71,10 +67,6 @@ let foodSchema=mongoose.Schema({
         type:Number,
         required:[true,"vitaminC is required"]
     },
-    potassium:{
-        type:Number,
-        required:[true,"potassium is required"]
-    },
     calcium:{
         type:Number,
         required:[true,"calcium is required"]
@@ -86,6 +78,7 @@ let foodSchema=mongoose.Schema({
     foodType:{
         type:String,
         required:[true,"foodType is required"],
+        lowercase:true,
         enum:["vegetarian","non-vegetarian"]
     }
 },{timestamps:true})

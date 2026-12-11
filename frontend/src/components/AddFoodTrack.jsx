@@ -41,9 +41,12 @@ function AddFoodTrack() {
             setFoodId(match._id);
             setQuantity(String(match.servingSize || 100));
           }
-        } else if (list.length > 0 && !foodId) {
-          setFoodId(list[0]._id);
-          setQuantity(String(list[0].servingSize || 100));
+        } else if (list.length > 0) {
+          setFoodId((prev) => {
+            if (prev) return prev;
+            setQuantity(String(list[0].servingSize || 100));
+            return list[0]._id;
+          });
         }
       } catch (err) {
         if (!active) return;

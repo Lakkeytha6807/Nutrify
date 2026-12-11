@@ -102,7 +102,7 @@ function FoodList() {
                   <h2 className="food-card-name">{food.name}</h2>
                   <span
                     className={`food-type-tag ${
-                      food.foodType === 'vegetarian' ? 'type-veg' : 'type-nonveg'
+                      food.foodType?.toLowerCase() === 'vegetarian' ? 'type-veg' : 'type-nonveg'
                     }`}
                   >
                     {food.foodType}
