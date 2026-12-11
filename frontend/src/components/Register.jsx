@@ -47,7 +47,8 @@ function Register() {
       !email ||
       !password ||
       !formData.height ||
-      !formData.weight
+      !formData.weight ||
+      !formData.role
     ) {
       return 'All fields are required.';
     }
@@ -78,6 +79,10 @@ function Register() {
       return 'Please enter a valid weight in kg.';
     }
 
+    if (!['user', 'admin'].includes(formData.role)) {
+      return 'Please select a valid role.';
+    }
+
     return null;
   };
 
@@ -104,7 +109,7 @@ function Register() {
         password: formData.password,
         height: Number(formData.height),
         weight: Number(formData.weight),
-        role: 'user'
+        role: formData.role
       };
 
       const response = await api.post(
@@ -220,15 +225,17 @@ function Register() {
                 required
               />
 
-              {/* Role Display */}
+              {/* Role Selection */}
 
               <select
                 name="role"
-                value="user"
+                value={formData.role}
+                onChange={handleChange}
                 className="register-input"
-                disabled
+                required
               >
-                <option value="user">Registering as User</option>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
               </select>
 
               <div className="register-metrics-row">
