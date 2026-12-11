@@ -1,0 +1,349 @@
+.dashboard-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.dashboard-header-card {
+  background-color: #ffffff;
+  border: 1px solid #e4ebe4;
+  border-radius: 18px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 8px 24px rgba(20, 40, 29, 0.04);
+  margin-bottom: 22px;
+}
+
+.dashboard-date-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1b5e20;
+  background-color: #edf7e8;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.dashboard-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #14281d;
+}
+
+.dashboard-subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #5b6b61;
+}
+
+.dash-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #cef241;
+  color: #14281d;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.dash-primary-btn:hover {
+  background-color: #c1e72f;
+}
+
+.dash-error-banner {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.dash-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.dash-stat-card {
+  background-color: #ffffff;
+  border: 1px solid #e4ebe4;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(20, 40, 29, 0.03);
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background-color: #f0f7ec;
+}
+
+.stat-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #2d6a4f;
+  background-color: #f3f9f1;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #14281d;
+}
+
+.stat-label {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  color: #5b6b61;
+}
+
+.stat-progress {
+  width: 100%;
+  height: 7px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  display: block;
+  margin-bottom: 8px;
+  background-color: #eef3ee;
+  appearance: none;
+}
+
+.stat-progress::-webkit-progress-bar {
+  background-color: #eef3ee;
+  border-radius: 999px;
+}
+
+.stat-progress::-webkit-progress-value {
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.progress-cal::-webkit-progress-value {
+  background-color: #1b5e20;
+}
+
+.progress-pro::-webkit-progress-value {
+  background-color: #4d7c0f;
+}
+
+.progress-carb::-webkit-progress-value {
+  background-color: #84cc16;
+}
+
+.progress-fat::-webkit-progress-value {
+  background-color: #2d6a4f;
+}
+
+.progress-cal::-moz-progress-bar {
+  background-color: #1b5e20;
+}
+
+.progress-pro::-moz-progress-bar {
+  background-color: #4d7c0f;
+}
+
+.progress-carb::-moz-progress-bar {
+  background-color: #84cc16;
+}
+
+.progress-fat::-moz-progress-bar {
+  background-color: #2d6a4f;
+}
+
+.stat-meta {
+  font-size: 11.5px;
+  color: #7c8b81;
+}
+
+.dash-section {
+  margin-bottom: 28px;
+}
+
+.dash-section-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #14281d;
+}
+
+.dash-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.dash-nav-card {
+  background-color: #ffffff;
+  border: 1px solid #e4ebe4;
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dash-nav-card:hover {
+  border-color: #9ad14b;
+  box-shadow: 0 8px 20px rgba(20, 40, 29, 0.05);
+}
+
+.nav-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: #eef7e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.dash-nav-card h4 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  color: #14281d;
+}
+
+.dash-nav-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.dash-entries-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.dash-entries-header .dash-section-title {
+  margin: 0;
+}
+
+.dash-view-all {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1b5e20;
+  text-decoration: none;
+}
+
+.dash-state-box {
+  background-color: #ffffff;
+  border: 1px solid #e4ebe4;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  color: #5b6b61;
+  font-size: 14px;
+}
+
+.dash-secondary-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 16px;
+  background-color: #edf7e8;
+  color: #1b5e20;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.dash-entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dash-entry-row {
+  background-color: #ffffff;
+  border: 1px solid #e4ebe4;
+  border-radius: 14px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.entry-main h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: #14281d;
+}
+
+.entry-main span {
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.entry-macros {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: #374151;
+  flex-wrap: wrap;
+}
+
+.entry-macros strong {
+  color: #1b5e20;
+}
+
+@media (max-width: 960px) {
+  .dash-summary-grid,
+  .dash-nav-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dash-summary-grid,
+  .dash-nav-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-entry-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

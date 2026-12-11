@@ -1,65 +1,130 @@
-const bcrypt=require('bcrypt');
-const jwt=require('jsonwebtoken');
-const userModel=require('../models/userSchema');
 
-const Register = (req,res)=>{
-    let userCred=req.body;
-    try{
-       bcrypt.hash(userCred.password,10,async(err,hashedPassword)=>{
-       if(hashedPassword){
-        userCred.password=hashedPassword;
-        let user=await userModel.create(userCred)
-        res.status(201).send({"message": "user registered successfully"})
-       }
-       })
-    }
-    catch(err){
-        console.log(err);
-    }
-}
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+const userModel = require('../models/userSchema');
 
+// REGISTER CONTROLLER
+const Register = async (req, res) => {
+    try {
+        const { name, age, email, password, height, weight } = req.body;
 
-const Login = async(req,res)=>{
-    let userCred=req.body;
-    try{
-        let data = await userModel.findOne({email:userCred.email})
-        if(!data){
-            res.send({"message":"user not found"})
+        if (!password || password.length < 8) {
+            return res.status(400).send({
+                message: "Password should be minimum 8 characters"
+            });
         }
-        else{
-            bcrypt.compare(userCred.password,data.password,(err,success)=>{
-                if(success)
-                {
-                   jwt.sign({id:data._id,role:data.role,email:data.email},process.env.secret_Key,(err,token)=>{
-                    if(token){
-                        res.send({"message":"Login successful","token":token})
-                    }
-                    else{
-                        res.send({"message":"error in generating token"})
-                    }
-                   })
-                }
-                else
-                {
-                    res.send({"message":"invalid password"})
-                }
-            })
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        await userModel.create({
+            name,
+            age,
+            email,
+            password: hashedPassword,
+            height,
+            weight,
+            role: "user"
+        });
+
+        return res.status(201).send({
+            message: "User registered successfully"
+        });
+
+    } catch (err) {
+        console.log("Register error:", err);
+
+        if (err.code === 11000) {
+            return res.status(409).send({
+                message: "Email already registered"
+            });
         }
-    }
-    catch(err){
-        console.log(err);
-    }
-}
 
-const users = async(req,res)=>{
-    try{
-        let data=await userModel.find()
-        res.status(200).send(data)
+        return res.status(400).send({
+            message: err.message || "Registration failed"
+        });
     }
-    catch(err){
-        res.status(500).send({ "message":"server failed to load" });
-        console.log(err);
-    }
-}
+};
 
-module.exports={Login,Register,users}
+
+// LOGIN CONTROLLER
+const Login = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        if (!email || !password) {
+            return res.status(400).send({
+                message: "Email and password are required"
+            });
+        }
+
+        const data = await userModel.findOne({ email });
+
+        if (!data) {
+            return res.status(404).send({
+                message: "User not found"
+            });
+        }
+
+        const success = await bcrypt.compare(
+            password,
+            data.password
+        );
+
+        if (!success) {
+            return res.status(401).send({
+                message: "Invalid password"
+            });
+        }
+
+        if (!process.env.secret_Key) {
+            throw new Error("JWT secret is not configured");
+        }
+
+        const token = jwt.sign(
+            {
+                id: data._id,
+                role: data.role,
+                email: data.email
+            },
+            process.env.secret_Key,
+            { expiresIn: '1d' }
+        );
+
+        return res.status(200).send({
+            message: "Login successful",
+            token
+        });
+
+    } catch (err) {
+        console.log("Login error:", err);
+
+        return res.status(500).send({
+            message: "Login failed. Please try again."
+        });
+    }
+};
+
+
+// GET ALL USERS CONTROLLER
+const users = async (req, res) => {
+    try {
+        const data = await userModel.find();
+
+        return res.status(200).send(data);
+
+    } catch (err) {
+        console.log("Users error:", err);
+
+        return res.status(500).send({
+            message: "Server failed to load"
+        });
+    }
+};
+
+
+// EXPORT CONTROLLERS
+module.exports = {
+    Login,
+    Register,
+    users
+};
