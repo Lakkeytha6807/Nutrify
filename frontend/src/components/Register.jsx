@@ -1,3 +1,4 @@
+```jsx
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api, { extractErrorMessage } from '../services/api';
@@ -5,21 +6,29 @@ import '../css/Register.css';
 
 function Register() {
   const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     name: '',
     age: '',
     email: '',
     password: '',
     height: '',
-    weight: ''
+    weight: '',
+    role: 'user'
   });
+
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+
     if (error) setError('');
   };
 
@@ -27,47 +36,66 @@ function Register() {
     const name = formData.name.trim();
     const email = formData.email.trim();
     const password = formData.password;
+
     const age = Number(formData.age);
     const height = Number(formData.height);
     const weight = Number(formData.weight);
 
-    if (!name || !formData.age || !email || !password || !formData.height || !formData.weight) {
+    if (
+      !name ||
+      !formData.age ||
+      !email ||
+      !password ||
+      !formData.height ||
+      !formData.weight
+    ) {
       return 'All fields are required.';
     }
+
     if (name.length < 3) {
       return 'Name must be at least 3 characters.';
     }
+
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     if (!emailPattern.test(email)) {
       return 'Please enter a valid email address.';
     }
+
     if (password.length < 8) {
       return 'Password must be at least 8 characters.';
     }
+
     if (Number.isNaN(age) || age < 16) {
       return 'Age must be at least 16 years.';
     }
+
     if (Number.isNaN(height) || height <= 0) {
       return 'Please enter a valid height in cm.';
     }
+
     if (Number.isNaN(weight) || weight <= 0) {
       return 'Please enter a valid weight in kg.';
     }
+
     return null;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setError('');
     setSuccess('');
 
     const validationError = validateForm();
+
     if (validationError) {
       setError(validationError);
       return;
     }
 
     setLoading(true);
+
     try {
       const payload = {
         name: formData.name.trim(),
@@ -79,12 +107,20 @@ function Register() {
         role: 'user'
       };
 
-      const response = await api.post('/api/users/register', payload);
-      setSuccess(response.data?.message || 'Account registered successfully! Redirecting to login...');
+      const response = await api.post(
+        '/api/users/register',
+        payload
+      );
+
+      setSuccess(
+        response.data?.message ||
+        'Account registered successfully! Redirecting to login...'
+      );
 
       setTimeout(() => {
         navigate('/login', { replace: true });
       }, 1000);
+
     } catch (err) {
       setError(
         extractErrorMessage(
@@ -100,15 +136,25 @@ function Register() {
   return (
     <div className="register-viewport">
       <div className="register-card">
-        {/* Left Side - Registration Form */}
+
+        {/* Registration Form */}
+
         <div className="register-left">
           <div className="register-form-wrap">
+
             <div className="register-logo-badge" aria-label="Nutrify">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
                 <path
                   d="M19.5 4.5C13.5 4.5 8.5 7.5 6.5 13.5C5.8 15.6 5.9 17.8 6.5 19.5C8.2 20.1 10.4 20.2 12.5 19.5C18.5 17.5 21.5 12.5 21.5 6.5C21.5 5.4 20.6 4.5 19.5 4.5Z"
                   fill="#c7ee3f"
                 />
+
                 <path
                   d="M7 19C9.5 15.5 13 12 17.5 9"
                   stroke="#143321"
@@ -118,13 +164,32 @@ function Register() {
               </svg>
             </div>
 
-            <h1 className="register-title">Create your account</h1>
-            <p className="register-subtitle">Start tracking your daily nutrition with Nutrify.</p>
+            <h1 className="register-title">
+              Create your account
+            </h1>
 
-            {error && <div className="register-alert register-alert-error">{error}</div>}
-            {success && <div className="register-alert register-alert-success">{success}</div>}
+            <p className="register-subtitle">
+              Start tracking your daily nutrition with Nutrify.
+            </p>
 
-            <form onSubmit={handleSubmit} className="register-form" noValidate>
+            {error && (
+              <div className="register-alert register-alert-error">
+                {error}
+              </div>
+            )}
+
+            {success && (
+              <div className="register-alert register-alert-success">
+                {success}
+              </div>
+            )}
+
+            <form
+              onSubmit={handleSubmit}
+              className="register-form"
+              noValidate
+            >
+
               <input
                 type="text"
                 name="name"
@@ -155,7 +220,19 @@ function Register() {
                 required
               />
 
+              {/* Role Display */}
+
+              <select
+                name="role"
+                value="user"
+                className="register-input"
+                disabled
+              >
+                <option value="user">Registering as User</option>
+              </select>
+
               <div className="register-metrics-row">
+
                 <input
                   type="number"
                   name="age"
@@ -166,6 +243,7 @@ function Register() {
                   className="register-input"
                   required
                 />
+
                 <input
                   type="number"
                   name="height"
@@ -176,6 +254,7 @@ function Register() {
                   className="register-input"
                   required
                 />
+
                 <input
                   type="number"
                   name="weight"
@@ -186,93 +265,129 @@ function Register() {
                   className="register-input"
                   required
                 />
+
               </div>
 
-              <button type="submit" className="register-submit-btn" disabled={loading}>
+              <button
+                type="submit"
+                className="register-submit-btn"
+                disabled={loading}
+              >
                 {loading ? 'Creating account...' : 'Create account'}
               </button>
+
             </form>
 
             <p className="register-switch">
               Already have an account?{' '}
-              <Link to="/login" className="register-switch-link">
+
+              <Link
+                to="/login"
+                className="register-switch-link"
+              >
                 Sign in
               </Link>
             </p>
+
           </div>
         </div>
 
-        {/* Right Side - Matching Nutrition Illustration Panel */}
+        {/* Right Side Illustration */}
+
         <div className="register-right">
           <div className="register-visual-panel">
+
             <div className="reg-glow-top" aria-hidden="true" />
             <div className="reg-glow-bottom" aria-hidden="true" />
 
-            <h2 className="reg-visual-heading">Your daily nutrition, made simple</h2>
+            <h2 className="reg-visual-heading">
+              Your daily nutrition, made simple
+            </h2>
+
             <p className="reg-visual-subheading">
               Track your meals, monitor calories and make healthier choices.
             </p>
 
             <div className="reg-visual-pill">
               <span className="reg-visual-pill-dot" />
-              <span>Personalized food log &amp; macro breakdown</span>
+              <span>
+                Personalized food log &amp; macro breakdown
+              </span>
             </div>
 
             <div className="reg-visual-connector" aria-hidden="true" />
 
             <div className="reg-mini-bar" aria-hidden="true">
+
               <div className="reg-mini-top">
                 <div className="reg-progress-track">
                   <div className="reg-progress-fill" />
                 </div>
+
                 <span className="reg-mini-check">✓</span>
               </div>
+
               <div className="reg-mini-tabs">
                 <span className="reg-mini-tab active">Fruits</span>
                 <span className="reg-mini-tab">Grains</span>
                 <span className="reg-mini-tab">Protein</span>
               </div>
+
             </div>
 
             <div className="reg-cards-stage" aria-hidden="true">
+
               <div className="reg-ghost-card" />
+
               <div className="reg-preview-card">
+
                 <div className="reg-preview-top">
                   <div className="reg-dots">
                     <span />
                     <span />
                     <span />
                   </div>
+
                   <span className="reg-tag">Daily Log</span>
                 </div>
 
                 <div className="reg-food-rows">
+
                   <div className="reg-food-item">
                     <span className="reg-food-badge">🥗</span>
+
                     <div>
                       <strong>Fresh Greens Bowl</strong>
                       <small>Protein &amp; fiber rich</small>
                     </div>
                   </div>
+
                   <div className="reg-food-item">
                     <span className="reg-food-badge">🍎</span>
+
                     <div>
                       <strong>Whole Fruits &amp; Nuts</strong>
                       <small>Natural micronutrients</small>
                     </div>
                   </div>
+
                 </div>
               </div>
+
               <div className="reg-ghost-card" />
+
             </div>
 
             <div className="reg-shadow-1" aria-hidden="true" />
             <div className="reg-shadow-2" aria-hidden="true" />
+
           </div>
         </div>
+
       </div>
     </div>
   );
 }
 
 export default Register;
+```
